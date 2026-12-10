@@ -2,7 +2,7 @@
   "name": "gladys-tomato",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Gladys Assistant integration: presence detection from the devices connected to a Tomato router.",
   "type": "module",
   "main": "index.js",
   "scripts": {

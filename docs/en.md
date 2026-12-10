@@ -1,6 +1,6 @@
 # Tomato
 
-Routers running Tomato firmware: connected devices for presence detection
+Presence detection from the devices connected to a router running the **Tomato** firmware (Tomato, FreshTomato, AdvancedTomato, Tomato by Shibby). Gladys reads the router's device list on your local network: when your phone joins the Wi-Fi, you are home; when it has been gone for a few minutes, you left. No cloud, no account.
 
 ## Installation
 
@@ -10,11 +10,51 @@ Routers running Tomato firmware: connected devices for presence detection
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab of the integration:
+
+| Field                       | What to enter                                                                                                    |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Router address              | IP address or host name of the router, e.g. `192.168.1.1`.                                                       |
+| Port                        | Leave empty: 80, or 443 with HTTPS.                                                                              |
+| Use HTTPS                   | On if you reach the router interface in `https://`.                                                              |
+| Check the HTTPS certificate | Turn off for the self-signed certificate most routers use.                                                       |
+| Username / Password         | The login of the router web interface.                                                                           |
+| http_id                     | The anti-CSRF token of the router interface (see below).                                                         |
+| Scan interval               | How often the router is read, in seconds (30 by default).                                                        |
+| Away delay                  | Seconds a device must stay unseen before it counts as gone (180 by default: phones leave the Wi-Fi when asleep). |
+| Also track wired devices    | Off: only the Wi-Fi clients count. On: the hosts of the router's ARP table count too.                            |
+
+**Finding the http_id**: log in to the router web interface, open the source code of the page (right click → _View page source_, or `Ctrl+U`) and search for `http_id`. Copy the value that follows, starting with `TID` (e.g. `TID1a2b3c4d5e6f7a8b`).
+
+Save, then click **Test the connection**: the integration says how many devices are connected to the router. A problem (wrong password, wrong http_id, router unreachable) is explained under the button and in the connection status.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+1. Open the **Discovery** tab: every device connected to the router is listed, named after its DHCP host name (or its MAC address).
+2. Add the devices you want to follow — typically the phone of each member of the household.
+3. Each device has a **presence** sensor. While the device is connected, Gladys receives a fresh "seen" value every minute; when it is gone, the values stop. Use it with the Gladys scene action **Check user presence** to mark a user away after a few minutes without the phone.
+
+The devices are identified by their MAC address. Phones using a "private" (random) Wi-Fi address may change it: turn that option off for your home network on the phone.
+
+## Scenes and dashboards
+
+**Scene triggers**
+
+- **Device connected to the router**: a followed device joined the network (someone came home). Filter on one device; variables: device name, MAC address, IP address.
+- **Device left the router**: a followed device has not been seen for the away delay (someone left). Same filter and variables.
+- **Unknown device connected**: a device you did not add to Gladys joined the network for the first time since the integration started — handy to be warned of a new guest or an intruder. Variables: name, MAC, IP.
+- **Router online or unreachable**: the integration lost or regained the connection to the router. Filter on the status; variables: status (`online` / `offline`) and error.
+
+A restart of the integration fires no trigger: the first reading only sets the states.
+
+**Scene actions**
+
+- **Read the router now**: reads the connected devices without waiting for the next scan. Outputs: number of connected devices, number of followed devices at home.
+- **Check a device**: reads the router and tells whether the chosen device is connected. Outputs: connected (yes/no), IP address.
+
+**Dashboard widget**
+
+- **Home network**: the number of connected devices, how many followed devices are home, the router status and the presence of each followed device, with a **Refresh** button.
 
 ## Help
 

@@ -1,12 +1,12 @@
 # Tomato
 
-Routers running Tomato firmware: connected devices for presence detection
+Presence detection in Gladys from the devices connected to a router running the Tomato firmware (Tomato, FreshTomato, AdvancedTomato), read on the local network.
 
-_Intégration Tomato pour Gladys Assistant._
+_Détection de présence par les appareils connectés à un routeur Tomato._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-tomato/issues).
+Features: one presence sensor per followed device (phone, laptop...), scene triggers (device connected or gone, unknown device, router unreachable), scene actions (read the router, check a device) and a "Home network" dashboard widget.
 
 ## Install
 

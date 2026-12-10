@@ -3,177 +3,601 @@
   "type": "device",
   "name": "Tomato",
   "description": {
-    "en": "Routers running Tomato firmware: connected devices for presence detection",
-    "fr": "Intégration Tomato pour Gladys Assistant.",
-    "de": "Tomato-Integration für Gladys Assistant.",
-    "es": "Integración de Tomato para Gladys Assistant."
+    "en": "Presence detection from the devices connected to a Tomato router",
+    "fr": "Détection de présence par les appareils connectés à un routeur Tomato",
+    "de": "Anwesenheitserkennung über die mit einem Tomato-Router verbundenen Geräte",
+    "es": "Detección de presencia por los dispositivos conectados a un router Tomato"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-tomato:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-tomato/main/cover.png",
   "categories": ["network"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Your Tomato router",
+        "fr": "Votre routeur Tomato",
+        "de": "Ihr Tomato-Router",
+        "es": "Su router Tomato"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Gladys reads the list of devices connected to your router running Tomato, FreshTomato or AdvancedTomato, on your local network. Use the login of the router web interface. The http_id is in the source code of any page of that interface: search for \"http_id\" (a value starting with TID).",
+        "fr": "Gladys lit la liste des appareils connectés à votre routeur sous Tomato, FreshTomato ou AdvancedTomato, sur votre réseau local. Utilisez l'identifiant de l'interface web du routeur. Le http_id se trouve dans le code source de n'importe quelle page de cette interface : cherchez « http_id » (une valeur qui commence par TID).",
+        "de": "Gladys liest die Liste der mit Ihrem Router (Tomato, FreshTomato oder AdvancedTomato) verbundenen Geräte im lokalen Netzwerk. Verwenden Sie die Anmeldung der Router-Weboberfläche. Die http_id steht im Quelltext jeder Seite dieser Oberfläche: Suchen Sie nach „http_id“ (ein Wert, der mit TID beginnt).",
+        "es": "Gladys lee la lista de dispositivos conectados a su router con Tomato, FreshTomato o AdvancedTomato, en su red local. Use el usuario de la interfaz web del router. El http_id está en el código fuente de cualquier página de esa interfaz: busque «http_id» (un valor que empieza por TID)."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://freshtomato.org/",
+          "label": {
+            "en": "FreshTomato firmware",
+            "fr": "Firmware FreshTomato",
+            "de": "FreshTomato-Firmware",
+            "es": "Firmware FreshTomato"
+          }
+        },
+        {
+          "url": "https://github.com/prohand/gladys-tomato/blob/main/docs/en.md",
+          "label": {
+            "en": "Documentation",
+            "fr": "Documentation",
+            "de": "Dokumentation",
+            "es": "Documentación"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Router address",
+        "fr": "Adresse du routeur",
+        "de": "Routeradresse",
+        "es": "Dirección del router"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IP address or host name of the router on your network.",
+        "fr": "Adresse IP ou nom du routeur sur votre réseau.",
+        "de": "IP-Adresse oder Hostname des Routers in Ihrem Netzwerk.",
+        "es": "Dirección IP o nombre del router en su red."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. 192.168.1.1",
+        "fr": "ex. 192.168.1.1",
+        "de": "z. B. 192.168.1.1",
+        "es": "p. ej. 192.168.1.1"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Port",
+        "fr": "Port",
+        "de": "Port",
+        "es": "Puerto"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Leave empty for 80, or 443 with HTTPS.",
+        "fr": "Laissez vide pour 80, ou 443 en HTTPS.",
+        "de": "Leer lassen für 80, oder 443 mit HTTPS.",
+        "es": "Déjelo vacío para 80, o 443 con HTTPS."
+      },
+      "placeholder": {
+        "en": "80",
+        "fr": "80",
+        "de": "80",
+        "es": "80"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "ssl",
+      "type": "boolean",
+      "label": {
+        "en": "Use HTTPS",
+        "fr": "Utiliser HTTPS",
+        "de": "HTTPS verwenden",
+        "es": "Usar HTTPS"
+      },
+      "required": false,
+      "default": false
+    },
+    {
+      "key": "verify_ssl",
+      "type": "boolean",
+      "label": {
+        "en": "Check the HTTPS certificate",
+        "fr": "Vérifier le certificat HTTPS",
+        "de": "HTTPS-Zertifikat prüfen",
+        "es": "Verificar el certificado HTTPS"
+      },
+      "description": {
+        "en": "Turn off for the self-signed certificate most routers use.",
+        "fr": "Désactivez pour le certificat auto-signé de la plupart des routeurs.",
+        "de": "Für das selbstsignierte Zertifikat der meisten Router deaktivieren.",
+        "es": "Desactívelo para el certificado autofirmado de la mayoría de routers."
+      },
+      "required": false,
+      "default": true
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Username",
+        "fr": "Identifiant",
+        "de": "Benutzername",
+        "es": "Usuario"
+      },
+      "placeholder": {
+        "en": "e.g. admin",
+        "fr": "ex. admin",
+        "de": "z. B. admin",
+        "es": "p. ej. admin"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
+    },
+    {
+      "key": "http_id",
+      "type": "secret",
+      "label": {
+        "en": "http_id",
+        "fr": "http_id",
+        "de": "http_id",
+        "es": "http_id"
+      },
+      "description": {
+        "en": "Token found in the source code of the router web pages.",
+        "fr": "Jeton présent dans le code source des pages web du routeur.",
+        "de": "Token aus dem Quelltext der Router-Webseiten.",
+        "es": "Token presente en el código fuente de las páginas web del router."
+      },
+      "placeholder": {
+        "en": "e.g. TID1a2b3c4d5e6f7a8b",
+        "fr": "ex. TID1a2b3c4d5e6f7a8b",
+        "de": "z. B. TID1a2b3c4d5e6f7a8b",
+        "es": "p. ej. TID1a2b3c4d5e6f7a8b"
+      },
+      "required": true
+    },
+    {
+      "key": "scan_interval",
+      "type": "number",
+      "label": {
+        "en": "Scan interval (s)",
+        "fr": "Intervalle de lecture (s)",
+        "de": "Abfrageintervall (s)",
+        "es": "Intervalo de lectura (s)"
+      },
+      "description": {
+        "en": "How often the router is read, in seconds.",
+        "fr": "Fréquence de lecture du routeur, en secondes.",
+        "de": "Wie oft der Router gelesen wird, in Sekunden.",
+        "es": "Frecuencia de lectura del router, en segundos."
+      },
+      "required": false,
+      "default": 30,
+      "min": 10,
       "max": 3600
+    },
+    {
+      "key": "consider_home",
+      "type": "number",
+      "label": {
+        "en": "Away delay (s)",
+        "fr": "Délai d'absence (s)",
+        "de": "Abwesenheitsverzögerung (s)",
+        "es": "Retraso de ausencia (s)"
+      },
+      "description": {
+        "en": "Seconds a device must stay unseen before it counts as gone (phones drop out of Wi-Fi while asleep).",
+        "fr": "Secondes sans voir un appareil avant de le considérer parti (les téléphones en veille quittent le Wi-Fi).",
+        "de": "Sekunden ohne Sichtung, bevor ein Gerät als abwesend gilt (Handys verlassen im Ruhemodus das WLAN).",
+        "es": "Segundos sin ver un dispositivo antes de considerarlo ausente (los móviles en reposo salen del Wi-Fi)."
+      },
+      "required": false,
+      "default": 180,
+      "min": 0,
+      "max": 3600
+    },
+    {
+      "key": "track_wired",
+      "type": "boolean",
+      "label": {
+        "en": "Also track wired devices",
+        "fr": "Suivre aussi les appareils filaires",
+        "de": "Auch kabelgebundene Geräte verfolgen",
+        "es": "Seguir también los dispositivos por cable"
+      },
+      "description": {
+        "en": "Count the hosts of the router's ARP table, not only the Wi-Fi clients.",
+        "fr": "Compte les hôtes de la table ARP du routeur, pas seulement les clients Wi-Fi.",
+        "de": "Zählt die Hosts der ARP-Tabelle des Routers, nicht nur die WLAN-Clients.",
+        "es": "Cuenta los hosts de la tabla ARP del router, no solo los clientes Wi-Fi."
+      },
+      "required": false,
+      "default": false
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "device_connected",
+      "label": {
+        "en": "Device connected to the router",
+        "fr": "Appareil connecté au routeur",
+        "de": "Gerät mit dem Router verbunden",
+        "es": "Dispositivo conectado al router"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A device you follow joined the home network (someone came home).",
+        "fr": "Un appareil suivi a rejoint le réseau de la maison (quelqu'un est rentré).",
+        "de": "Ein verfolgtes Gerät ist dem Heimnetz beigetreten (jemand ist heimgekommen).",
+        "es": "Un dispositivo seguido se unió a la red de casa (alguien llegó a casa)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "mac",
+          "type": "string",
+          "label": {
+            "en": "MAC address",
+            "fr": "Adresse MAC",
+            "de": "MAC-Adresse",
+            "es": "Dirección MAC"
+          }
+        },
+        {
+          "key": "ip",
+          "type": "string",
+          "label": {
+            "en": "IP address",
+            "fr": "Adresse IP",
+            "de": "IP-Adresse",
+            "es": "Dirección IP"
+          }
+        }
+      ]
+    },
+    {
+      "key": "device_disconnected",
+      "label": {
+        "en": "Device left the router",
+        "fr": "Appareil parti du routeur",
+        "de": "Gerät hat den Router verlassen",
+        "es": "Dispositivo salió del router"
+      },
+      "description": {
+        "en": "A device you follow has not been seen for the away delay (someone left).",
+        "fr": "Un appareil suivi n'est plus vu depuis le délai d'absence (quelqu'un est parti).",
+        "de": "Ein verfolgtes Gerät wurde während der Abwesenheitsverzögerung nicht gesehen (jemand ist gegangen).",
+        "es": "Un dispositivo seguido no se ve desde el retraso de ausencia (alguien se fue)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "mac",
+          "type": "string",
+          "label": {
+            "en": "MAC address",
+            "fr": "Adresse MAC",
+            "de": "MAC-Adresse",
+            "es": "Dirección MAC"
+          }
+        },
+        {
+          "key": "ip",
+          "type": "string",
+          "label": {
+            "en": "IP address",
+            "fr": "Adresse IP",
+            "de": "IP-Adresse",
+            "es": "Dirección IP"
+          }
+        }
+      ]
+    },
+    {
+      "key": "new_device_connected",
+      "label": {
+        "en": "Unknown device connected",
+        "fr": "Appareil inconnu connecté",
+        "de": "Unbekanntes Gerät verbunden",
+        "es": "Dispositivo desconocido conectado"
+      },
+      "description": {
+        "en": "A device not added to Gladys joined the network for the first time since the start.",
+        "fr": "Un appareil non ajouté à Gladys rejoint le réseau pour la première fois depuis le démarrage.",
+        "de": "Ein nicht in Gladys hinzugefügtes Gerät ist dem Netzwerk erstmals seit dem Start beigetreten.",
+        "es": "Un dispositivo no añadido a Gladys se unió a la red por primera vez desde el inicio."
+      },
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "mac",
+          "type": "string",
+          "label": {
+            "en": "MAC address",
+            "fr": "Adresse MAC",
+            "de": "MAC-Adresse",
+            "es": "Dirección MAC"
+          }
+        },
+        {
+          "key": "ip",
+          "type": "string",
+          "label": {
+            "en": "IP address",
+            "fr": "Adresse IP",
+            "de": "IP-Adresse",
+            "es": "Dirección IP"
+          }
+        }
+      ]
+    },
+    {
+      "key": "router_status_changed",
+      "label": {
+        "en": "Router online or unreachable",
+        "fr": "Routeur en ligne ou injoignable",
+        "de": "Router online oder nicht erreichbar",
+        "es": "Router en línea o inaccesible"
+      },
+      "description": {
+        "en": "The integration lost or regained the connection to the router.",
+        "fr": "L'intégration a perdu ou retrouvé la connexion au routeur.",
+        "de": "Die Integration hat die Verbindung zum Router verloren oder wiederhergestellt.",
+        "es": "La integración perdió o recuperó la conexión con el router."
+      },
+      "fields": [
+        {
+          "key": "status",
+          "type": "select",
+          "label": {
+            "en": "Status",
+            "fr": "État",
+            "de": "Status",
+            "es": "Estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "online",
+              "label": {
+                "en": "Online",
+                "fr": "En ligne",
+                "de": "Online",
+                "es": "En línea"
+              }
+            },
+            {
+              "value": "offline",
+              "label": {
+                "en": "Unreachable",
+                "fr": "Injoignable",
+                "de": "Nicht erreichbar",
+                "es": "Inaccesible"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "status",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Status",
+            "fr": "État",
+            "de": "Status",
+            "es": "Estado"
+          }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error",
+            "fr": "Erreur",
+            "de": "Fehler",
+            "es": "Error"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_devices",
+      "label": {
+        "en": "Read the router now",
+        "fr": "Lire le routeur maintenant",
+        "de": "Router jetzt lesen",
+        "es": "Leer el router ahora"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the connected devices now, instead of waiting for the next scan.",
+        "fr": "Lit les appareils connectés tout de suite, sans attendre la prochaine lecture.",
+        "de": "Liest die verbundenen Geräte sofort, statt auf die nächste Abfrage zu warten.",
+        "es": "Lee los dispositivos conectados ahora, sin esperar a la próxima lectura."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "connected_count",
+          "type": "number",
+          "label": {
+            "en": "Connected devices",
+            "fr": "Appareils connectés",
+            "de": "Verbundene Geräte",
+            "es": "Dispositivos conectados"
+          }
+        },
+        {
+          "key": "present_count",
+          "type": "number",
+          "label": {
+            "en": "Followed devices at home",
+            "fr": "Appareils suivis présents",
+            "de": "Verfolgte Geräte zu Hause",
+            "es": "Dispositivos seguidos en casa"
+          }
+        }
+      ]
+    },
+    {
+      "key": "check_device",
+      "label": {
+        "en": "Check a device",
+        "fr": "Vérifier un appareil",
+        "de": "Gerät prüfen",
+        "es": "Comprobar un dispositivo"
+      },
+      "description": {
+        "en": "Read the router and tell whether this device is connected.",
+        "fr": "Lit le routeur et indique si cet appareil est connecté.",
+        "de": "Liest den Router und meldet, ob dieses Gerät verbunden ist.",
+        "es": "Lee el router e indica si este dispositivo está conectado."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "connected",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Connected",
+            "fr": "Connecté",
+            "de": "Verbunden",
+            "es": "Conectado"
+          }
+        },
+        {
+          "key": "ip",
+          "type": "string",
+          "label": {
+            "en": "IP address",
+            "fr": "Adresse IP",
+            "de": "IP-Adresse",
+            "es": "Dirección IP"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "network_overview",
+      "label": {
+        "en": "Home network",
+        "fr": "Réseau de la maison",
+        "de": "Heimnetz",
+        "es": "Red de casa"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Connected devices, who is at home and the router status.",
+        "fr": "Appareils connectés, qui est à la maison et l'état du routeur.",
+        "de": "Verbundene Geräte, wer zu Hause ist und der Routerstatus.",
+        "es": "Dispositivos conectados, quién está en casa y el estado del router."
+      },
+      "icon": "wifi",
+      "action_timeout_seconds": 30
     }
   ]
 }
