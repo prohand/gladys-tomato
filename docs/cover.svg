@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c62828"/>
+      <stop offset="1" stop-color="#7f1414"/>
+    </linearGradient>
+    <linearGradient id="router" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffe3dc"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="690" cy="70" r="190" fill="#ffffff" opacity="0.05"/>
+  <circle cx="80" cy="500" r="160" fill="#000000" opacity="0.08"/>
+
+  <!-- Wi-Fi waves above the router -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="14">
+    <path d="M150 150 A90 90 0 0 1 280 150" opacity="0.95"/>
+    <path d="M115 115 A140 140 0 0 1 315 115" opacity="0.6"/>
+    <path d="M80 80 A190 190 0 0 1 350 80" opacity="0.3"/>
+  </g>
+  <circle cx="215" cy="185" r="14" fill="#ffffff"/>
+
+  <!-- Router -->
+  <g>
+    <rect x="160" y="215" width="20" height="80" rx="8" fill="#ffffff"/>
+    <rect x="250" y="215" width="20" height="80" rx="8" fill="#ffffff"/>
+    <rect x="90" y="285" width="250" height="90" rx="22" fill="url(#router)"/>
+    <circle cx="135" cy="330" r="10" fill="#43a047"/>
+    <circle cx="170" cy="330" r="10" fill="#43a047"/>
+    <circle cx="205" cy="330" r="10" fill="#ffb300"/>
+    <rect x="240" y="322" width="70" height="16" rx="8" fill="#e0b4aa"/>
+  </g>
+
+  <!-- Tomato leaf on the router -->
+  <path d="M300 285 C300 262 318 250 336 252 C330 266 318 278 300 285 Z" fill="#43a047"/>
+
+  <!-- Phone seen at home -->
+  <g transform="translate(120 400)">
+    <rect x="0" y="0" width="52" height="92" rx="10" fill="#ffffff"/>
+    <rect x="7" y="12" width="38" height="62" rx="4" fill="#7f1414"/>
+    <path d="M14 44 L23 53 L39 34" fill="none" stroke="#7ee08a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(240 400)">
+    <rect x="0" y="0" width="52" height="92" rx="10" fill="#ffffff" opacity="0.45"/>
+    <rect x="7" y="12" width="38" height="62" rx="4" fill="#7f1414" opacity="0.45"/>
+  </g>
+
+  <!-- Name -->
+  <text x="418" y="268" font-family="Helvetica, Arial, sans-serif" font-size="100" font-weight="700" fill="#ffffff">Tomato</text>
+  <text x="424" y="322" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#ffe3dc">Presence detection</text>
+  <text x="424" y="360" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#ffe3dc">from your router</text>
+  <rect x="424" y="392" width="180" height="44" rx="22" fill="#ffffff" opacity="0.15"/>
+  <text x="446" y="422" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Gladys · Local</text>
+</svg>

@@ -31,15 +31,19 @@ pushing.
 ## Architecture
 
 ```
-index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+index.js                          entry point: SDK instance, shutdown, connect()
+src/app.js                        SDK wiring: every handler, registered before connect()
+src/service.js                    scan loop: router -> presence states, scene triggers, status
+src/tomato.js                     Tomato driver (POST /update.cgi exec=devlist, parser, HTTP)
+src/tracker.js                    presence state machine (consider_home, transitions)
+src/devices/index.js              discovery list of the network clients
+src/devices/client.js             network client device (presence sensor, external ids by MAC)
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
+src/i18n.js                       texts shown by the code (en, fr, de, es)
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
+docs/*.md                         user documentation (en, fr, de, es), re-hosted by Gladys
 test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
